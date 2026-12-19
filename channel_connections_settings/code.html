@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Channel Connections &amp; Settings — ClipCraft</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#7F2CCA',
+        'light-on-primary': '#FBEFFF',
+        'light-primary-container': '#C285FF',
+        'light-on-primary-container': '#360061',
+        'light-secondary': '#7C5300',
+        'light-on-secondary': '#FFF0E1',
+        'light-secondary-container': '#FFC876',
+        'light-on-secondary-container': '#624100',
+        'light-tertiary': '#A03648',
+        'light-on-tertiary': '#FFEFEF',
+        'light-tertiary-container': '#FF909D',
+        'light-on-tertiary-container': '#650620',
+        'light-error': '#B41340',
+        'light-on-error': '#FFEFEF',
+        'light-error-container': '#F74B6D',
+        'light-on-error-container': '#510017',
+        'light-background': '#FFF3FD',
+        'light-on-background': '#3E2548',
+        'light-surface': '#FFF3FD',
+        'light-surface-dim': '#F2C5FF',
+        'light-surface-bright': '#FFF3FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEEBFF',
+        'light-surface-container': '#FBE0FF',
+        'light-surface-container-high': '#F8D8FF',
+        'light-surface-container-highest': '#F6D0FF',
+        'light-on-surface': '#3E2548',
+        'light-surface-variant': '#F6D0FF',
+        'light-on-surface-variant': '#6E5177',
+        'light-outline': '#8B6C94',
+        'light-outline-variant': '#C3A2CD',
+        'light-inverse-surface': '#1B0425',
+        'light-inverse-on-surface': '#B392BC',
+        'light-inverse-primary': '#B66DFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CC97FF',
+        'dark-on-primary': '#46007C',
+        'dark-primary-container': '#C285FF',
+        'dark-on-primary-container': '#360061',
+        'dark-secondary': '#FEB63C',
+        'dark-on-secondary': '#563800',
+        'dark-secondary-container': '#805600',
+        'dark-on-secondary-container': '#FFF6EF',
+        'dark-tertiary': '#FF95A0',
+        'dark-on-tertiary': '#680922',
+        'dark-tertiary-container': '#FE7E8E',
+        'dark-on-tertiary-container': '#570018',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#1B0425',
+        'dark-on-background': '#F9DCFF',
+        'dark-surface': '#1B0425',
+        'dark-surface-dim': '#1B0425',
+        'dark-surface-bright': '#411B51',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#22072D',
+        'dark-surface-container': '#290C36',
+        'dark-surface-container-high': '#31113F',
+        'dark-surface-container-highest': '#391647',
+        'dark-on-surface': '#F9DCFF',
+        'dark-surface-variant': '#391647',
+        'dark-on-surface-variant': '#C1A0CB',
+        'dark-outline': '#896B93',
+        'dark-outline-variant': '#593E63',
+        'dark-inverse-surface': '#FFF7FB',
+        'dark-inverse-on-surface': '#674B71',
+        'dark-inverse-primary': '#8231CE',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Rubik:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Studio Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-full">
+          <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">ClipCraft</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Creator Desk</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary studio navigation">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Studio views" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+              <button role="tab" id="nav-upload-hub" aria-selected="false" tabindex="-1" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Upload Hub</span>
+              </button>
+              <button role="tab" id="nav-monitor" aria-selected="false" tabindex="-1" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Monitor</span>
+              </button>
+              <button role="tab" id="nav-library" aria-selected="false" tabindex="-1" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Library</span>
+              </button>
+              <button role="tab" id="nav-analytics" aria-selected="false" tabindex="-1" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Analytics</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm pl-1.5 pr-4 py-1.5 rounded-full bg-light-surface-container-lowest border-2 border-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAl-N01ld3xh74fMiC77kgSQKEiKJIZihC8Cakd_2XtRHkA-HKJWipQ9mRjb4APIi4rpV6foKg418tCdQ6gk6eqDG2JOYRUJGONqR3vBbk4BckS3whIKlHKF-PxXq6dgyztibM6_Zc795Kn2G9MyI8qLCwBRdLL3Hhugo5IXd0G2V5y8MIZ4QOOhHvvqruC9tfOndC5cX93ni0ldeiIG7o9ptCD2m5p6KNyVObUfQ1q3alLzZWUo1Y" alt="Samira Chen" class="w-8 h-8 rounded-full object-cover">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-tight">Samira Chen</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant leading-tight">@samirachen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Channel connections &amp; settings
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            Manage your linked Instagram, YouTube, Snapchat, and Facebook accounts along with default upload presets.
+          </p>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="save-settings-btn" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Save preferences</span>
+        </button>
+      </section>
+
+      <!-- Connected Channels -->
+      <section aria-label="Connected social platforms" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Connected channels</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">4 of 4 linked</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <!-- Instagram -->
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-lg bg-light-tertiary-container text-light-on-tertiary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Instagram</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">@samirachen · Synced</p>
+              </div>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Connected</span>
+            </span>
+          </div>
+
+          <!-- YouTube -->
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-lg bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">YouTube</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Samira Chen · Synced</p>
+              </div>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Connected</span>
+            </span>
+          </div>
+
+          <!-- Snapchat -->
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-lg bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Snapchat</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">@samira.snap · Synced</p>
+              </div>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Connected</span>
+            </span>
+          </div>
+
+          <!-- Facebook -->
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-lg bg-light-surface-container text-light-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Facebook Page</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Samira Studio · Refreshing</p>
+              </div>
+            </div>
+            <button type="button" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Reconnect</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Auto-Formatting & Publishing Defaults -->
+      <section aria-label="Publishing defaults" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+        <header>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Publishing defaults</h2>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="p-gutter-md rounded-lg bg-light-surface-container-low flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Auto-generate waveform visuals for voice clips</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Converts WAV/MP3 voice notes into 9:16 video clips for Reels and Snapchat.</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+          </label>
+
+          <label class="p-gutter-md rounded-lg bg-light-surface-container-low flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Cross-post memes in 4:5 and 1:1 ratios</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Automatically crops meme exports for Instagram, Facebook, and Snapchat.</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <label for="default-tags" class="font-label text-label-lg text-light-on-surface">
+            <span data-design-text-token="label-lg">Default creator hashtags</span>
+          </label>
+          <input id="default-tags" type="text" value="#creatorlife #dailyreels #memes #studiovibes" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var saveBtn = document.getElementById('save-settings-btn');
+      saveBtn.addEventListener('click', function () {
+        saveBtn.querySelector('span').textContent = 'Preferences saved';
+      });
+    })();
+  </script>
+
+
+<script src="/app.js" defer></script>
+</body></html>

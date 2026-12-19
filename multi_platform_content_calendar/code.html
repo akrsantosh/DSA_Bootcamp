@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Platform Content Calendar — ClipCraft</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#7F2CCA',
+        'light-on-primary': '#FBEFFF',
+        'light-primary-container': '#C285FF',
+        'light-on-primary-container': '#360061',
+        'light-secondary': '#7C5300',
+        'light-on-secondary': '#FFF0E1',
+        'light-secondary-container': '#FFC876',
+        'light-on-secondary-container': '#624100',
+        'light-tertiary': '#A03648',
+        'light-on-tertiary': '#FFEFEF',
+        'light-tertiary-container': '#FF909D',
+        'light-on-tertiary-container': '#650620',
+        'light-error': '#B41340',
+        'light-on-error': '#FFEFEF',
+        'light-error-container': '#F74B6D',
+        'light-on-error-container': '#510017',
+        'light-background': '#FFF3FD',
+        'light-on-background': '#3E2548',
+        'light-surface': '#FFF3FD',
+        'light-surface-dim': '#F2C5FF',
+        'light-surface-bright': '#FFF3FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEEBFF',
+        'light-surface-container': '#FBE0FF',
+        'light-surface-container-high': '#F8D8FF',
+        'light-surface-container-highest': '#F6D0FF',
+        'light-on-surface': '#3E2548',
+        'light-surface-variant': '#F6D0FF',
+        'light-on-surface-variant': '#6E5177',
+        'light-outline': '#8B6C94',
+        'light-outline-variant': '#C3A2CD',
+        'light-inverse-surface': '#1B0425',
+        'light-inverse-on-surface': '#B392BC',
+        'light-inverse-primary': '#B66DFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CC97FF',
+        'dark-on-primary': '#46007C',
+        'dark-primary-container': '#C285FF',
+        'dark-on-primary-container': '#360061',
+        'dark-secondary': '#FEB63C',
+        'dark-on-secondary': '#563800',
+        'dark-secondary-container': '#805600',
+        'dark-on-secondary-container': '#FFF6EF',
+        'dark-tertiary': '#FF95A0',
+        'dark-on-tertiary': '#680922',
+        'dark-tertiary-container': '#FE7E8E',
+        'dark-on-tertiary-container': '#570018',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#1B0425',
+        'dark-on-background': '#F9DCFF',
+        'dark-surface': '#1B0425',
+        'dark-surface-dim': '#1B0425',
+        'dark-surface-bright': '#411B51',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#22072D',
+        'dark-surface-container': '#290C36',
+        'dark-surface-container-high': '#31113F',
+        'dark-surface-container-highest': '#391647',
+        'dark-on-surface': '#F9DCFF',
+        'dark-surface-variant': '#391647',
+        'dark-on-surface-variant': '#C1A0CB',
+        'dark-outline': '#896B93',
+        'dark-outline-variant': '#593E63',
+        'dark-inverse-surface': '#FFF7FB',
+        'dark-inverse-on-surface': '#674B71',
+        'dark-inverse-primary': '#8231CE',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Rubik:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Studio Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-full">
+          <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">ClipCraft</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Creator Desk</span>
+          </span>
+        </a>
+
+        <!-- Center Navigation Tabs -->
+        <nav aria-label="Primary studio navigation">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Studio views" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+              <button role="tab" id="nav-upload-hub" aria-selected="false" tabindex="-1" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Upload Hub</span>
+              </button>
+              <button role="tab" id="nav-monitor" aria-selected="false" tabindex="-1" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Monitor</span>
+              </button>
+              <button role="tab" id="nav-library" aria-selected="true" tabindex="0" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Library</span>
+              </button>
+              <button role="tab" id="nav-analytics" aria-selected="false" tabindex="-1" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Analytics</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Creator Profile Pill -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm pl-1.5 pr-4 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAl-N01ld3xh74fMiC77kgSQKEiKJIZihC8Cakd_2XtRHkA-HKJWipQ9mRjb4APIi4rpV6foKg418tCdQ6gk6eqDG2JOYRUJGONqR3vBbk4BckS3whIKlHKF-PxXq6dgyztibM6_Zc795Kn2G9MyI8qLCwBRdLL3Hhugo5IXd0G2V5y8MIZ4QOOhHvvqruC9tfOndC5cX93ni0ldeiIG7o9ptCD2m5p6KNyVObUfQ1q3alLzZWUo1Y" alt="Samira Chen" class="w-8 h-8 rounded-full object-cover">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-tight">Samira Chen</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant leading-tight">@samirachen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Heading + Calendar Controls -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Multi-platform content calendar
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            Plan and track scheduled memes, voice clips, YouTube videos, and Instagram reels across all 4 channels.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Month Switcher -->
+          <div class="inline-flex items-center gap-gutter-xs px-2 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous week" class="w-8 h-8 rounded-full hover:bg-light-surface-container inline-flex items-center justify-center text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            </button>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface px-2">Dec 7 – 13, 2026</span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next week" class="w-8 h-8 rounded-full hover:bg-light-surface-container inline-flex items-center justify-center text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg font-semibold hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Schedule drop</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Platform & Format Filter Bar -->
+      <section aria-label="Calendar filters" class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by channel">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mr-2">Channel:</span>
+          <button type="button" data-ch="all" class="cal-channel-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">All Channels</span>
+          </button>
+          <button type="button" data-ch="IG" class="cal-channel-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span data-design-text-token="label-md">Instagram</span>
+          </button>
+          <button type="button" data-ch="YT" class="cal-channel-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span data-design-text-token="label-md">YouTube</span>
+          </button>
+          <button type="button" data-ch="Snap" class="cal-channel-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span data-design-text-token="label-md">Snapchat</span>
+          </button>
+          <button type="button" data-ch="FB" class="cal-channel-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+            <span data-design-text-token="label-md">Facebook</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Live</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Scheduled</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Draft</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Main Split: Left 7-Day Schedule Grid (8 cols) + Right Selected Drop Inspector (4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left (8 cols): 7-Day Calendar Grid -->
+        <section aria-label="Weekly content schedule" class="lg:col-span-8 p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-gutter-sm items-stretch">
+
+            <!-- Mon Dec 7 -->
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm min-h-48">
+              <header class="flex items-center justify-between pb-gutter-xs border-b border-light-surface-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mon</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">7</span>
+              </header>
+              <button type="button" data-drop="mon-meme" class="cal-drop text-left p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-1 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10:00 AM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-snug">Monday Coffee Meme</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">IG · FB</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Tue Dec 8 -->
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm min-h-48">
+              <header class="flex items-center justify-between pb-gutter-xs border-b border-light-surface-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tue</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">8</span>
+              </header>
+              <button type="button" data-drop="tue-voice" class="cal-drop text-left p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-1 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2:30 PM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-snug">Gear Hot Take Clip</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">IG · Snap</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Wed Dec 9 -->
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm min-h-48">
+              <header class="flex items-center justify-between pb-gutter-xs border-b border-light-surface-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Wed</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">9</span>
+              </header>
+              <button type="button" data-drop="wed-reel" class="cal-drop text-left p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-1 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5:00 PM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-snug">Color Grade Reel</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">IG · YT</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Thu Dec 10 -->
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm min-h-48">
+              <header class="flex items-center justify-between pb-gutter-xs border-b border-light-surface-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Thu</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">10</span>
+              </header>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pt-2">No drops planned</span>
+            </div>
+
+            <!-- Fri Dec 11 -->
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm min-h-48">
+              <header class="flex items-center justify-between pb-gutter-xs border-b border-light-surface-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fri</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">11</span>
+              </header>
+              <button type="button" data-drop="fri-meme" class="cal-drop text-left p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-1 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1:00 PM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-snug">Friday Export Crash</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">IG · FB · Snap</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Sat Dec 12 (Today) -->
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container border-2 border-light-primary flex flex-col gap-gutter-sm min-h-48">
+              <header class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary font-semibold">Today</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">12</span>
+              </header>
+              <button type="button" data-drop="sat-reel" class="cal-drop text-left p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-1 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">11:00 AM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-snug">3 Editing Tricks</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">IG · YT · Snap</span>
+                </span>
+              </button>
+              <button type="button" data-drop="sat-yt" class="cal-drop text-left p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-primary flex flex-col gap-1 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6:00 PM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-snug">Desk Setup Tour</span>
+                <span class="inline-flex items-center gap-1 text-light-secondary font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">YT · FB</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Sun Dec 13 -->
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm min-h-48">
+              <header class="flex items-center justify-between pb-gutter-xs border-b border-light-surface-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sun</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">13</span>
+              </header>
+              <button type="button" data-drop="sun-voice" class="cal-drop text-left p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-1 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4:00 PM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-snug">Sunday Q&amp;A Voice</span>
+                <span class="inline-flex items-center gap-1 text-light-on-surface-variant font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-outline" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Draft · Snap</span>
+                </span>
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Right (4 cols): Selected Drop Inspector -->
+        <aside aria-label="Selected scheduled drop details" class="lg:col-span-4 p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Drop Inspector</h2>
+            <span id="insp-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+              <span data-design-text-token="label-md">Scheduled</span>
+            </span>
+          </header>
+
+          <img id="insp-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBcnQkt4tTXBCtTYfpToXLsGU8rKOK-9Jv_K_Ohis0NCceNZPsQzYOaQpxW0qFJlTI64ZLOgOzS3zdoEcEV5rzViulNjCBBIV2kS0OC1BESiXseVvO9OsMcDtykGfe_Vc9ZvVtOkJ45ym8SUj6aw7LHk5iC1Uawp2KDCKasMFYn9nXxfg2L-fVN0h3JB44Z_C41ecsaU58c0wnu5fxWqobKmWn6Bzm_oY2aXN2s1Z2c6rDirIoUzz4zHoE" alt="Desk Setup Tour 2026" class="w-full h-44 rounded-lg object-cover">
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="insp-format" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">YT Video · 16:9 4K</span>
+              <span id="insp-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 12 · 6:00 PM</span>
+            </div>
+            <h3 id="insp-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Desk Setup Tour 2026</h3>
+            <p id="insp-caption" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              My 2026 solo creator desk setup for fast daily drops across YouTube and Facebook.
+            </p>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Target channels</span>
+            <span id="insp-channels" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">YouTube, Facebook</span>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reschedule</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Publish now</span>
+            </button>
+          </footer>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="832a551875892dc1===../../images/preview_meme_coffee.jpg|||2a18ac2a0d2045be===../../images/preview_reel_editing.jpg|||2a18ac2a0d2045be===../../images/preview_reel_editing.jpg|||832a551875892dc1===../../images/preview_meme_coffee.jpg|||2a18ac2a0d2045be===../../images/preview_reel_editing.jpg|||9c0da4cafae23cc8===../../images/preview_yt_desk.jpg|||832a551875892dc1===../../images/preview_meme_coffee.jpg">
+    (function () {
+      var drops = {
+        'mon-meme': {
+          title: 'Monday Coffee Meme',
+          format: 'Meme · 4:5 & 1:1',
+          time: 'Dec 7 · 10:00 AM',
+          status: 'Live',
+          channels: 'Instagram, Facebook',
+          caption: 'When the iced oat latte hits before the 9 AM edit.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsN6N-KG9p3fHoFz2f2o7ewj3G3xNftyS4cvHaWWplXhAIQt1NBChiycqtH65WYKaGQVezDmtfbY1OFJh1XO2KGUbmjwR_0rhTRk3lhmuSzWt1vWLzHAuptCwxPEkFfRLn0pXPbdwBfoe244eNWERbP7_H4gJ176phcYJ1H3-o4oX9xLKyomsayAK6Bux4u6bhah0m6AwOh4oa0SEIj486u3MHyhwyuCKm6R21rq__iFwtdkAKL5XIIM4A3AA'
+        },
+        'tue-voice': {
+          title: 'Gear Hot Take Clip',
+          format: 'Voice Clip · 00:18',
+          time: 'Dec 8 · 2:30 PM',
+          status: 'Live',
+          channels: 'Instagram, Snapchat',
+          caption: 'Unpopular creator opinion: lighting beats camera price.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHMIoM9__CfraQhGrJnZ89P3fB-8CxDxA3M9aakIMLMFfofjfV7hj7Qy6ESDSfv9yVJqhclqTZnDbEiIYnZbut3YHEoJxBUSHTWJqP6jw0LPmFeyELUk8hArJad3BsTGckxSloS87v4QVroRMNFUa-khGgIdEDKjz9IF3PLOzEhD7R3OpfuIHKkaIli1eZMLiGyt7heTvrChmLDHwDcsz0AWpLCr962AG2U41b1qyzeJLOYmlenyH17Stud1Gb'
+        },
+        'wed-reel': {
+          title: 'Color Grade Reel',
+          format: 'IG Reel · 9:16',
+          time: 'Dec 9 · 5:00 PM',
+          status: 'Live',
+          channels: 'Instagram, YouTube',
+          caption: 'My 2-node warm film LUT breakdown in 25 seconds.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHMIoM9__CfraQhGrJnZ89P3fB-8CxDxA3M9aakIMLMFfofjfV7hj7Qy6ESDSfv9yVJqhclqTZnDbEiIYnZbut3YHEoJxBUSHTWJqP6jw0LPmFeyELUk8hArJad3BsTGckxSloS87v4QVroRMNFUa-khGgIdEDKjz9IF3PLOzEhD7R3OpfuIHKkaIli1eZMLiGyt7heTvrChmLDHwDcsz0AWpLCr962AG2U41b1qyzeJLOYmlenyH17Stud1Gb'
+        },
+        'fri-meme': {
+          title: 'Friday Export Crash',
+          format: 'Meme · 4:5 & 1:1',
+          time: 'Dec 11 · 1:00 PM',
+          status: 'Live',
+          channels: 'Instagram, Facebook, Snapchat',
+          caption: 'POV: Timeline hits 99% rendered and then closes.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsN6N-KG9p3fHoFz2f2o7ewj3G3xNftyS4cvHaWWplXhAIQt1NBChiycqtH65WYKaGQVezDmtfbY1OFJh1XO2KGUbmjwR_0rhTRk3lhmuSzWt1vWLzHAuptCwxPEkFfRLn0pXPbdwBfoe244eNWERbP7_H4gJ176phcYJ1H3-o4oX9xLKyomsayAK6Bux4u6bhah0m6AwOh4oa0SEIj486u3MHyhwyuCKm6R21rq__iFwtdkAKL5XIIM4A3AA'
+        },
+        'sat-reel': {
+          title: '3 Editing Tricks in 30s',
+          format: 'IG Reel · 9:16 60fps',
+          time: 'Dec 12 · 11:00 AM',
+          status: 'Live',
+          channels: 'Instagram, YouTube, Snapchat',
+          caption: '3 quick Premiere & CapCut cuts to double retention.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHMIoM9__CfraQhGrJnZ89P3fB-8CxDxA3M9aakIMLMFfofjfV7hj7Qy6ESDSfv9yVJqhclqTZnDbEiIYnZbut3YHEoJxBUSHTWJqP6jw0LPmFeyELUk8hArJad3BsTGckxSloS87v4QVroRMNFUa-khGgIdEDKjz9IF3PLOzEhD7R3OpfuIHKkaIli1eZMLiGyt7heTvrChmLDHwDcsz0AWpLCr962AG2U41b1qyzeJLOYmlenyH17Stud1Gb'
+        },
+        'sat-yt': {
+          title: 'Desk Setup Tour 2026',
+          format: 'YT Video · 16:9 4K',
+          time: 'Dec 12 · 6:00 PM',
+          status: 'Scheduled',
+          channels: 'YouTube, Facebook',
+          caption: 'My 2026 solo creator desk setup for fast daily drops across YouTube and Facebook.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBcnQkt4tTXBCtTYfpToXLsGU8rKOK-9Jv_K_Ohis0NCceNZPsQzYOaQpxW0qFJlTI64ZLOgOzS3zdoEcEV5rzViulNjCBBIV2kS0OC1BESiXseVvO9OsMcDtykGfe_Vc9ZvVtOkJ45ym8SUj6aw7LHk5iC1Uawp2KDCKasMFYn9nXxfg2L-fVN0h3JB44Z_C41ecsaU58c0wnu5fxWqobKmWn6Bzm_oY2aXN2s1Z2c6rDirIoUzz4zHoE'
+        },
+        'sun-voice': {
+          title: 'Sunday Q&A Voice Note',
+          format: 'Voice Clip · 00:24',
+          time: 'Dec 13 · 4:00 PM',
+          status: 'Draft',
+          channels: 'Snapchat',
+          caption: 'Answering your top questions on batching weekly memes and reels.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsN6N-KG9p3fHoFz2f2o7ewj3G3xNftyS4cvHaWWplXhAIQt1NBChiycqtH65WYKaGQVezDmtfbY1OFJh1XO2KGUbmjwR_0rhTRk3lhmuSzWt1vWLzHAuptCwxPEkFfRLn0pXPbdwBfoe244eNWERbP7_H4gJ176phcYJ1H3-o4oX9xLKyomsayAK6Bux4u6bhah0m6AwOh4oa0SEIj486u3MHyhwyuCKm6R21rq__iFwtdkAKL5XIIM4A3AA'
+        }
+      };
+
+      var dropBtns = document.querySelectorAll('.cal-drop');
+      var inspImg = document.getElementById('insp-img');
+      var inspTitle = document.getElementById('insp-title');
+      var inspFormat = document.getElementById('insp-format');
+      var inspTime = document.getElementById('insp-time');
+      var inspCaption = document.getElementById('insp-caption');
+      var inspChannels = document.getElementById('insp-channels');
+      var inspStatus = document.getElementById('insp-status-badge').querySelector('span');
+
+      dropBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-drop');
+          var d = drops[key];
+          if (!d) return;
+
+          dropBtns.forEach(function (b) {
+            b.classList.remove('border-light-primary');
+            b.classList.add('border-light-outline-variant');
+          });
+          btn.classList.remove('border-light-outline-variant');
+          btn.classList.add('border-light-primary');
+
+          inspImg.src = d.img;
+          inspImg.alt = d.title;
+          inspTitle.textContent = d.title;
+          inspFormat.textContent = d.format;
+          inspTime.textContent = d.time;
+          inspCaption.textContent = d.caption;
+          inspChannels.textContent = d.channels;
+          inspStatus.textContent = d.status;
+        });
+      });
+
+      var chBtns = document.querySelectorAll('.cal-channel-btn');
+      chBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ch = btn.getAttribute('data-ch');
+          chBtns.forEach(function (b) {
+            b.className = 'cal-channel-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+          });
+          btn.className = 'cal-channel-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+
+          dropBtns.forEach(function (card) {
+            var text = card.textContent;
+            if (ch === 'all' || text.indexOf(ch) !== -1) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+<script src="/app.js" defer></script>
+</body></html>
